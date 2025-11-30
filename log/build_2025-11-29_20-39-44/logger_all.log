@@ -1,0 +1,123 @@
+[0.217s] [34mcolcon[0m [1;30mDEBUG[0m [32mCommand line arguments: ['/opt/homebrew/Caskroom/miniforge/base/envs/ros_env/bin/colcon', 'build', '--symlink-install'][0m
+[0.218s] [34mcolcon[0m [1;30mDEBUG[0m [32mParsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=True, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=10, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x103f383d0>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x103df56c0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x103df56c0>>)[0m
+[0.352s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(colcon_meta) check parameters
+[0.353s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(recursive) check parameters
+[0.353s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(ignore) check parameters
+[0.353s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(path) check parameters
+[0.353s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(colcon_meta) discover
+[0.353s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(recursive) discover
+[0.353s] [34mcolcon.colcon_core.package_discovery[0m [1;30mINFO[0m Crawling recursively for packages in '/Users/furkancanisci/otopark_robotu_ws'
+[0.353s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.353s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'ignore'
+[0.353s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'ignore_ament_install'
+[0.353s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['colcon_pkg']
+[0.353s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'colcon_pkg'
+[0.353s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['colcon_meta']
+[0.353s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'colcon_meta'
+[0.353s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['ros']
+[0.353s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'ros'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['cmake', 'python']
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'cmake'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'python'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['python_setup_py']
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'python_setup_py'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(build) by extension 'ignore'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(build) ignored
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(install) by extension 'ignore'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(install) ignored
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(log) by extension 'ignore'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(log) ignored
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'ignore'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'ignore_ament_install'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['colcon_pkg']
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'colcon_pkg'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['colcon_meta']
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'colcon_meta'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['ros']
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'ros'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['cmake', 'python']
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'cmake'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'python'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['python_setup_py']
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'python_setup_py'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/otopark_robotu_description) by extensions ['ignore', 'ignore_ament_install']
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/otopark_robotu_description) by extension 'ignore'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/otopark_robotu_description) by extension 'ignore_ament_install'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/otopark_robotu_description) by extensions ['colcon_pkg']
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/otopark_robotu_description) by extension 'colcon_pkg'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/otopark_robotu_description) by extensions ['colcon_meta']
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/otopark_robotu_description) by extension 'colcon_meta'
+[0.372s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/otopark_robotu_description) by extensions ['ros']
+[0.373s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/otopark_robotu_description) by extension 'ros'
+[0.374s] [34mcolcon.colcon_core.package_identification[0m [1;30mDEBUG[0m [32mPackage 'src/otopark_robotu_description' with type 'ros.ament_python' and name 'otopark_robotu_description'[0m
+[0.374s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(recursive) using defaults
+[0.374s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(ignore) discover
+[0.374s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(ignore) using defaults
+[0.374s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(path) discover
+[0.374s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(path) using defaults
+[0.386s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'otopark_robotu_description' build argument 'cmake_args' from command line to 'None'
+[0.386s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'otopark_robotu_description' build argument 'cmake_target' from command line to 'None'
+[0.386s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'otopark_robotu_description' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.386s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'otopark_robotu_description' build argument 'cmake_clean_cache' from command line to 'False'
+[0.386s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'otopark_robotu_description' build argument 'cmake_clean_first' from command line to 'False'
+[0.386s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'otopark_robotu_description' build argument 'cmake_force_configure' from command line to 'False'
+[0.386s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'otopark_robotu_description' build argument 'ament_cmake_args' from command line to 'None'
+[0.386s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'otopark_robotu_description' build argument 'catkin_cmake_args' from command line to 'None'
+[0.386s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'otopark_robotu_description' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.386s] [34mcolcon.colcon_core.verb[0m [1;30mDEBUG[0m [32mBuilding package 'otopark_robotu_description' with the following arguments: {'ament_cmake_args': None, 'build_base': '/Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description', 'merge_install': False, 'path': '/Users/furkancanisci/otopark_robotu_ws/src/otopark_robotu_description', 'symlink_install': True, 'test_result_base': None}[0m
+[0.386s] [34mcolcon.colcon_core.executor[0m [1;30mINFO[0m Executing jobs using 'parallel' executor
+[0.387s] [34mcolcon.colcon_parallel_executor.executor.parallel[0m [1;30mDEBUG[0m [32mrun_until_complete[0m
+[0.387s] [34mcolcon.colcon_ros.task.ament_python.build[0m [1;30mINFO[0m Building ROS package in '/Users/furkancanisci/otopark_robotu_ws/src/otopark_robotu_description' with build type 'ament_python'
+[0.387s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('otopark_robotu_description', 'ament_prefix_path')
+[0.389s] [34mcolcon.colcon_core.plugin_system[0m [1;30mINFO[0m Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.389s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/hook/ament_prefix_path.ps1'
+[0.390s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/hook/ament_prefix_path.dsv'
+[0.391s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/hook/ament_prefix_path.sh'
+[0.391s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.391s] [34mcolcon.colcon_core.shell[0m [1;30mDEBUG[0m [32mSkip shell extension 'dsv' for command environment[0m
+[0.685s] [34mcolcon.colcon_core.task.python.build[0m [1;30mINFO[0m Building Python package in '/Users/furkancanisci/otopark_robotu_ws/src/otopark_robotu_description'
+[0.685s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.685s] [34mcolcon.colcon_core.shell[0m [1;30mDEBUG[0m [32mSkip shell extension 'dsv' for command environment[0m
+[1.114s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description': CONDA_PROMPT_MODIFIER=(ros_env) PYTHONPATH=/Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description/prefix_override:/opt/homebrew/Caskroom/miniforge/base/envs/ros_env/lib/python3.10/site-packages/colcon_core/task/python/colcon_distutils_commands:/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/lib/python3.10/site-packages:${PYTHONPATH} SHLVL=2 _=/usr/bin/env __CF_USER_TEXT_ENCODING=0x1F5:0x23:0x18 /opt/homebrew/Caskroom/miniforge/base/envs/ros_env/bin/python3.10 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description/build --no-deps symlink_data[0m
+[1.842s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('otopark_robotu_description', 'pythonpath_develop')
+[1.843s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description/share/otopark_robotu_description/hook/pythonpath_develop.ps1'
+[1.843s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description' returned '0': CONDA_PROMPT_MODIFIER=(ros_env) PYTHONPATH=/Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description/prefix_override:/opt/homebrew/Caskroom/miniforge/base/envs/ros_env/lib/python3.10/site-packages/colcon_core/task/python/colcon_distutils_commands:/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/lib/python3.10/site-packages:${PYTHONPATH} SHLVL=2 _=/usr/bin/env __CF_USER_TEXT_ENCODING=0x1F5:0x23:0x18 /opt/homebrew/Caskroom/miniforge/base/envs/ros_env/bin/python3.10 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description/build --no-deps symlink_data[0m
+[1.843s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description/share/otopark_robotu_description/hook/pythonpath_develop.dsv'
+[1.844s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description/share/otopark_robotu_description/hook/pythonpath_develop.sh'
+[1.847s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description' for CMake module files
+[1.848s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description' for CMake config files
+[1.848s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/lib'
+[1.848s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/bin'
+[1.848s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/lib/pkgconfig/otopark_robotu_description.pc'
+[1.849s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/lib/python3.10/site-packages'
+[1.849s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('otopark_robotu_description', 'pythonpath')
+[1.849s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/hook/pythonpath.ps1'
+[1.849s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/hook/pythonpath.dsv'
+[1.849s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/hook/pythonpath.sh'
+[1.849s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/bin'
+[1.849s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(otopark_robotu_description)
+[1.849s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/package.ps1'
+[1.850s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/package.dsv'
+[1.851s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/package.sh'
+[1.851s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/package.bash'
+[1.852s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/package.zsh'
+[1.852s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/colcon-core/packages/otopark_robotu_description)
+[1.852s] [34mcolcon.colcon_parallel_executor.executor.parallel[0m [1;30mDEBUG[0m [32mclosing loop[0m
+[1.853s] [34mcolcon.colcon_parallel_executor.executor.parallel[0m [1;30mDEBUG[0m [32mloop closed[0m
+[1.853s] [34mcolcon.colcon_parallel_executor.executor.parallel[0m [1;30mDEBUG[0m [32mrun_until_complete finished with '0'[0m
+[1.853s] [34mcolcon.colcon_core.event_reactor[0m [1;30mDEBUG[0m [32mjoining thread[0m
+[1.853s] [34mcolcon.colcon_core.event_reactor[0m [1;30mDEBUG[0m [32mjoined thread[0m
+[1.853s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix script '/Users/furkancanisci/otopark_robotu_ws/install/local_setup.ps1'
+[1.853s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix util module '/Users/furkancanisci/otopark_robotu_ws/install/_local_setup_util_ps1.py'
+[1.854s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix chain script '/Users/furkancanisci/otopark_robotu_ws/install/setup.ps1'
+[1.855s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix script '/Users/furkancanisci/otopark_robotu_ws/install/local_setup.sh'
+[1.855s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix util module '/Users/furkancanisci/otopark_robotu_ws/install/_local_setup_util_sh.py'
+[1.855s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix chain script '/Users/furkancanisci/otopark_robotu_ws/install/setup.sh'
+[1.856s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix script '/Users/furkancanisci/otopark_robotu_ws/install/local_setup.bash'
+[1.857s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix chain script '/Users/furkancanisci/otopark_robotu_ws/install/setup.bash'
+[1.857s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix script '/Users/furkancanisci/otopark_robotu_ws/install/local_setup.zsh'
+[1.858s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix chain script '/Users/furkancanisci/otopark_robotu_ws/install/setup.zsh'

@@ -1,0 +1,492 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="otopark_robotu">
+
+    <xacro:property name="chassis_mass" value="15.0"/>
+    <xacro:property name="wheel_offset_x" value="0.1"/>
+    <xacro:property name="wheel_offset_y" value="0.2"/>
+    <xacro:property name="wheel_radius" value="0.1"/>
+    <xacro:property name="wheel_mass" value="1.0"/>
+    <xacro:property name="wheel_width" value="0.05"/>
+    
+    <material name="yellow">
+        <color rgba="1.0 0.8 0.0 1.0"/>
+    </material>
+    <material name="black">
+        <color rgba="0.1 0.1 0.1 1.0"/>
+    </material>
+    <material name="white">
+        <color rgba="0.9 0.9 0.9 1.0"/>
+    </material>
+    <material name="aluminum">
+        <color rgba="0.8 0.8 0.8 1.0"/>
+    </material>
+    <material name="orange">
+        <color rgba="1.0 0.5 0.0 1.0"/>
+    </material>
+    <material name="red">
+        <color rgba="0.8 0.0 0.0 1.0"/>
+    </material>
+    <material name="transparent_orange">
+        <color rgba="1.0 0.5 0.0 0.8"/>
+    </material>
+
+    <link name="base_footprint"/>
+
+    <joint name="base_joint" type="fixed">
+        <parent link="base_footprint"/>
+        <child link="base_link"/>
+        <origin xyz="0 0 0.05" rpy="0 0 0"/>
+    </joint>
+
+    <link name="base_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5708 0 1.5708"/>
+            <geometry>
+                <mesh filename="package://otopark_robotu_description/meshes/base/chassis.stl" scale="1 1 1"/>
+            </geometry>
+            <material name="orange"/>
+        </visual>
+        
+        <collision>
+            <origin xyz="0 0 0.05" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.45 0.35 0.15"/>
+            </geometry>
+        </collision>
+
+        <inertial>
+            <mass value="${chassis_mass}"/>
+            <origin xyz="0 0 0.05" rpy="0 0 0"/>
+            <inertia ixx="0.2" ixy="0.0" ixz="0.0" iyy="0.3" iyz="0.0" izz="0.2"/>
+        </inertial>
+    </link>
+    
+    <!-- Gazebo Plugin for Robot Control -->
+    <gazebo>
+        <plugin name="differential_drive_controller" filename="libgazebo_ros_diff_drive.so">
+            <ros>
+                <namespace>/otopark_robotu</namespace>
+            </ros>
+            <update_rate>20</update_rate>
+            <left_joint>left_wheel_joint</left_joint>
+            <right_joint>right_wheel_joint</right_joint>
+            <wheel_separation>0.4</wheel_separation>
+            <wheel_diameter>0.2</wheel_diameter>
+            <max_wheel_torque>10</max_wheel_torque>
+            <max_wheel_acceleration>5.0</max_wheel_acceleration>
+            <command_topic>cmd_vel</command_topic>
+            <odometry_topic>odom</odometry_topic>
+            <odometry_frame>odom</odometry_frame>
+            <robot_base_frame>base_footprint</robot_base_frame>
+            <publish_odom>true</publish_odom>
+            <publish_odom_tf>true</publish_odom_tf>
+            <publish_wheel_tf>true</publish_wheel_tf>
+            <odometry_source>world</odometry_source>
+        </plugin>
+    </gazebo>
+
+    <xacro:macro name="wheel" params="name reflect">
+        <link name="${name}_wheel_link">
+            <visual>
+                <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+                <geometry>
+                    <mesh filename="package://otopark_robotu_description/meshes/wheels/wheel.stl"/>
+                </geometry>
+                <material name="black"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+                <geometry>
+                    <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+                </geometry>
+            </collision>
+            <inertial>
+                <mass value="${wheel_mass}"/>
+                <inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01"/>
+            </inertial>
+        </link>
+
+        <joint name="${name}_wheel_joint" type="continuous">
+            <parent link="base_link"/>
+            <child link="${name}_wheel_link"/>
+            <origin xyz="0 ${reflect * wheel_offset_y} 0.05" rpy="0 0 0"/>
+            <axis xyz="0 1 0"/>
+            <limit>
+                <effort>10</effort>
+                <velocity>100</velocity>
+            </limit>
+            <dynamics>
+                <damping>0.1</damping>
+                <friction>0.1</friction>
+            </dynamics>
+        </joint>
+        
+        <!-- Wheel Transmission -->
+        <transmission name="${name}_wheel_transmission">
+            <type>transmission_interface/SimpleTransmission</type>
+            <joint name="${name}_wheel_joint">
+                <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+            </joint>
+            <actuator name="${name}_wheel_motor">
+                <mechanicalReduction>1</mechanicalReduction>
+            </actuator>
+        </transmission>
+    </xacro:macro>
+
+    <xacro:wheel name="left" reflect="1"/>
+    <xacro:wheel name="right" reflect="-1"/>
+
+    <link name="mast_base_link">
+        <visual>
+            <geometry><cylinder radius="0.02" length="0.2"/></geometry>
+            <material name="aluminum"/>
+        </visual>
+    </link>
+    <joint name="mast_base_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="mast_base_link"/>
+        <origin xyz="-0.15 0 0.25" rpy="0 0 0"/>
+    </joint>
+
+    <link name="lidar_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://otopark_robotu_description/meshes/sensors/lidar.dae"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.05" length="0.05"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="0.2"/>
+            <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+        </inertial>
+    </link>
+    
+    <!-- LIDAR Sensor Plugin -->
+    <gazebo reference="lidar_link">
+        <sensor type="ray" name="lidar_sensor">
+            <pose>0 0 0 0 0 0</pose>
+            <visualize>true</visualize>
+            <update_rate>10</update_rate>
+            <ray>
+                <scan>
+                    <horizontal>
+                        <samples>360</samples>
+                        <resolution>1</resolution>
+                        <min_angle>-3.14159</min_angle>
+                        <max_angle>3.14159</max_angle>
+                    </horizontal>
+                </scan>
+                <range>
+                    <min>0.10</min>
+                    <max>30.0</max>
+                    <resolution>0.01</resolution>
+                </range>
+                <noise>
+                    <type>gaussian</type>
+                    <mean>0.0</mean>
+                    <stddev>0.01</stddev>
+                </noise>
+            </ray>
+            <plugin name="gazebo_ros_lidar" filename="libgazebo_ros_laser.so">
+                <ros>
+                    <namespace>/otopark_robotu</namespace>
+                    <remapping>~/out:=scan</remapping>
+                </ros>
+                <output_type>sensor_msgs/LaserScan</output_type>
+                <frame_name>lidar_link</frame_name>
+            </plugin>
+        </sensor>
+    </gazebo>
+    <joint name="lidar_joint" type="fixed">
+        <parent link="mast_base_link"/>
+        <child link="lidar_link"/>
+        <origin xyz="0 0 0.1" rpy="0 0 0"/>
+    </joint>
+
+    <link name="camera_mount_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.02" length="0.1"/>
+            </geometry>
+            <material name="aluminum"/>
+        </visual>
+    </link>
+    <joint name="camera_mount_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="camera_mount_link"/>
+        <origin xyz="0.2 0 0.23" rpy="0 0 0"/>
+    </joint>
+
+    <link name="rgb_camera_link">
+        <visual>
+            <geometry>
+                <box size="0.05 0.08 0.05"/>
+            </geometry>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <geometry>
+                <box size="0.05 0.08 0.05"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="0.1"/>
+            <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+        </inertial>
+    </link>
+    
+    <!-- RGB Camera Plugin -->
+    <gazebo reference="rgb_camera_link">
+        <sensor type="camera" name="rgb_camera">
+            <update_rate>30.0</update_rate>
+            <camera name="rgb_camera">
+                <horizontal_fov>1.3962634</horizontal_fov>
+                <image>
+                    <width>800</width>
+                    <height>600</height>
+                    <format>R8G8B8</format>
+                </image>
+                <clip>
+                    <near>0.02</near>
+                    <far>300</far>
+                </clip>
+                <noise>
+                    <type>gaussian</type>
+                    <mean>0.0</mean>
+                    <stddev>0.007</stddev>
+                </noise>
+            </camera>
+            <plugin name="gazebo_ros_camera" filename="libgazebo_ros_camera.so">
+                <ros>
+                    <namespace>/otopark_robotu</namespace>
+                </ros>
+                <camera_name>rgb_camera</camera_name>
+                <frame_name>rgb_camera_link</frame_name>
+                <hack_baseline>0.07</hack_baseline>
+            </plugin>
+        </sensor>
+    </gazebo>
+    <joint name="rgb_camera_joint" type="fixed">
+        <parent link="camera_mount_link"/>
+        <child link="rgb_camera_link"/>
+        <origin xyz="0 0.05 0.05" rpy="0 0 0"/>
+    </joint>
+
+    <link name="thermal_camera_link">
+        <visual>
+            <geometry>
+                <box size="0.04 0.04 0.04"/>
+            </geometry>
+            <material name="white"/>
+        </visual>
+    </link>
+    <joint name="thermal_camera_joint" type="fixed">
+        <parent link="camera_mount_link"/>
+        <child link="thermal_camera_link"/>
+        <origin xyz="0 -0.03 0.05" rpy="0 0 0"/>
+    </joint>
+
+    <link name="left_light_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.02" length="0.03"/> 
+            </geometry>
+            <material name="yellow"/>
+        </visual>
+    </link>
+    <joint name="left_light_joint" type="fixed">
+        <parent link="camera_mount_link"/>
+        <child link="left_light_link"/>
+        <origin xyz="0.01 0.12 0.05" rpy="0 1.5708 0"/> 
+    </joint>
+
+    <link name="right_light_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.02" length="0.03"/>
+            </geometry>
+            <material name="yellow"/>
+        </visual>
+    </link>
+    <joint name="right_light_joint" type="fixed">
+        <parent link="camera_mount_link"/>
+        <child link="right_light_link"/>
+        <origin xyz="0.01 -0.08 0.05" rpy="0 1.5708 0"/> 
+    </joint>
+
+
+    <link name="beacon_mount_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.02" length="0.15"/>
+            </geometry>
+            <material name="aluminum"/>
+        </visual>
+    </link>
+    <joint name="beacon_mount_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="beacon_mount_link"/>
+        <origin xyz="0 0 0.28" rpy="0 0 0"/> 
+    </joint>
+
+    <link name="beacon_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.03" length="0.08"/>
+            </geometry>
+            <material name="transparent_orange"/>
+        </visual>
+    </link>
+    <joint name="beacon_joint" type="fixed">
+        <parent link="beacon_mount_link"/>
+        <child link="beacon_link"/>
+        <origin xyz="0 0 0.075" rpy="0 0 0"/> 
+    </joint>
+
+
+    <link name="estop_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.04" length="0.05"/>
+            </geometry>
+            <material name="red"/>
+        </visual>
+    </link>
+    <joint name="estop_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="estop_link"/>
+        <origin xyz="-0.15 0.1 0.20" rpy="0 0 0"/> 
+    </joint>
+
+    <link name="bumper_link">
+        <visual>
+            <geometry><box size="0.05 0.35 0.05"/></geometry>
+            <material name="black"/>
+        </visual>
+        <collision><geometry><box size="0.05 0.35 0.05"/></geometry></collision>
+    </link>
+    <joint name="bumper_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="bumper_link"/>
+        <origin xyz="0.23 0 0.05" rpy="0 0 0"/>
+    </joint>
+
+    <link name="us_left_link">
+        <visual><geometry><cylinder radius="0.01" length="0.02"/></geometry><material name="aluminum"/></visual>
+        <collision><geometry><cylinder radius="0.01" length="0.02"/></geometry></collision>
+        <inertial>
+            <mass value="0.05"/>
+            <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+        </inertial>
+    </link>
+    
+    <!-- Left Ultrasonic Sensor Plugin -->
+    <gazebo reference="us_left_link">
+        <sensor type="ray" name="us_left_sensor">
+            <pose>0 0 0 0 0 0</pose>
+            <visualize>true</visualize>
+            <update_rate>5</update_rate>
+            <ray>
+                <scan>
+                    <horizontal>
+                        <samples>1</samples>
+                        <resolution>1</resolution>
+                        <min_angle>0</min_angle>
+                        <max_angle>0</max_angle>
+                    </horizontal>
+                </scan>
+                <range>
+                    <min>0.05</min>
+                    <max>5.0</max>
+                    <resolution>0.01</resolution>
+                </range>
+                <noise>
+                    <type>gaussian</type>
+                    <mean>0.0</mean>
+                    <stddev>0.01</stddev>
+                </noise>
+            </ray>
+            <plugin name="gazebo_ros_us_left" filename="libgazebo_ros_laser.so">
+                <ros>
+                    <namespace>/otopark_robotu</namespace>
+                    <remapping>~/out:=us_left_scan</remapping>
+                </ros>
+                <output_type>sensor_msgs/LaserScan</output_type>
+                <frame_name>us_left_link</frame_name>
+            </plugin>
+        </sensor>
+    </gazebo>
+    <joint name="us_left_joint" type="fixed">
+        <parent link="bumper_link"/>
+        <child link="us_left_link"/>
+        <origin xyz="0.025 0.1 0" rpy="0 1.5708 0"/>
+    </joint>
+
+    <link name="us_right_link">
+        <visual><geometry><cylinder radius="0.01" length="0.02"/></geometry><material name="aluminum"/></visual>
+        <collision><geometry><cylinder radius="0.01" length="0.02"/></geometry></collision>
+        <inertial>
+            <mass value="0.05"/>
+            <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+        </inertial>
+    </link>
+    
+    <!-- Right Ultrasonic Sensor Plugin -->
+    <gazebo reference="us_right_link">
+        <sensor type="ray" name="us_right_sensor">
+            <pose>0 0 0 0 0 0</pose>
+            <visualize>true</visualize>
+            <update_rate>5</update_rate>
+            <ray>
+                <scan>
+                    <horizontal>
+                        <samples>1</samples>
+                        <resolution>1</resolution>
+                        <min_angle>0</min_angle>
+                        <max_angle>0</max_angle>
+                    </horizontal>
+                </scan>
+                <range>
+                    <min>0.05</min>
+                    <max>5.0</max>
+                    <resolution>0.01</resolution>
+                </range>
+                <noise>
+                    <type>gaussian</type>
+                    <mean>0.0</mean>
+                    <stddev>0.01</stddev>
+                </noise>
+            </ray>
+            <plugin name="gazebo_ros_us_right" filename="libgazebo_ros_laser.so">
+                <ros>
+                    <namespace>/otopark_robotu</namespace>
+                    <remapping>~/out:=us_right_scan</remapping>
+                </ros>
+                <output_type>sensor_msgs/LaserScan</output_type>
+                <frame_name>us_right_link</frame_name>
+            </plugin>
+        </sensor>
+    </gazebo>
+    <joint name="us_right_joint" type="fixed">
+        <parent link="bumper_link"/>
+        <child link="us_right_link"/>
+        <origin xyz="0.025 -0.1 0" rpy="0 1.5708 0"/>
+    </joint>
+
+    <link name="antenna_link">
+        <visual><geometry><cylinder radius="0.01" length="0.3"/></geometry><material name="black"/></visual>
+        <collision><geometry><cylinder radius="0.01" length="0.3"/></geometry></collision>
+    </link>
+    <joint name="antenna_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="antenna_link"/>
+        <origin xyz="-0.18 -0.1 0.35" rpy="0 0 0"/>
+    </joint>
+
+</robot>

@@ -1,0 +1,26 @@
+running develop
+running egg_info
+writing otopark_robotu_description.egg-info/PKG-INFO
+writing dependency_links to otopark_robotu_description.egg-info/dependency_links.txt
+writing requirements to otopark_robotu_description.egg-info/requires.txt
+writing top-level names to otopark_robotu_description.egg-info/top_level.txt
+reading manifest file 'otopark_robotu_description.egg-info/SOURCES.txt'
+writing manifest file 'otopark_robotu_description.egg-info/SOURCES.txt'
+running build_ext
+Creating /Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/lib/python3.10/site-packages/otopark-robotu-description.egg-link (link to .)
+
+Installed /Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description
+running symlink_data
+creating /Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/launch
+symbolically linking /Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description/launch/display.launch.py -> /Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/launch
+creating /Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/urdf
+symbolically linking /Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description/urdf/otopark_robotu.xacro -> /Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/urdf
+creating /Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/meshes
+creating /Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/meshes/base
+symbolically linking /Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description/meshes/base/chassis.stl -> /Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/meshes/base
+creating /Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/meshes/sensors
+symbolically linking /Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description/meshes/sensors/camera.obj -> /Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/meshes/sensors
+symbolically linking /Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description/meshes/sensors/lidar.dae -> /Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/meshes/sensors
+creating /Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/meshes/wheels
+symbolically linking /Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description/meshes/wheels/wheel.stl -> /Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/meshes/wheels
+creating /Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/rviz

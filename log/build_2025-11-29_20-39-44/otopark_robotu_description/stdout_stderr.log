@@ -1,0 +1,14 @@
+running develop
+running egg_info
+writing otopark_robotu_description.egg-info/PKG-INFO
+writing dependency_links to otopark_robotu_description.egg-info/dependency_links.txt
+writing requirements to otopark_robotu_description.egg-info/requires.txt
+writing top-level names to otopark_robotu_description.egg-info/top_level.txt
+reading manifest file 'otopark_robotu_description.egg-info/SOURCES.txt'
+writing manifest file 'otopark_robotu_description.egg-info/SOURCES.txt'
+running build_ext
+Creating /Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/lib/python3.10/site-packages/otopark-robotu-description.egg-link (link to .)
+
+Installed /Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description
+running symlink_data
+symbolically linking /Users/furkancanisci/otopark_robotu_ws/build/otopark_robotu_description/meshes/sensors/estop.stl -> /Users/furkancanisci/otopark_robotu_ws/install/otopark_robotu_description/share/otopark_robotu_description/meshes/sensors
