@@ -3,6 +3,7 @@
 This package contains a complete ROS 2 implementation of an autonomous parking assistance robot designed to help vehicles park in tight spaces.
 
 ## Robot Overview
+<img width="1433" height="493" alt="Ekran Resmi 2025-12-11 10 55 47" src="https://github.com/user-attachments/assets/89a0cbd0-aa35-45e4-b874-ff97e1c3f53d" />
 
 The Otopark Robotu is an innovative autonomous robot specifically designed for parking assistance applications. The robot is equipped with advanced sensors and navigation capabilities that enable it to:
 
@@ -71,6 +72,8 @@ Complete Gazebo world with parking lot environment and obstacles
 
 ### 8. Diagnostic Systems
 Comprehensive real-time monitoring of all robot subsystems
+
+<img width="1408" height="621" alt="Ekran Resmi 2025-12-11 11 04 25" src="https://github.com/user-attachments/assets/37acb214-2508-4081-b197-c97ebe689955" />
 
 ## Dependencies
 
